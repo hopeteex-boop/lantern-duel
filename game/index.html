@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Duel — a night-market card duel</title>
+<meta name="description" content="Lantern Duel: chain suits, counter Madame Vex's telegraphed intent — shield breaks her attack, Kite pierces her guard, damage interrupts her mend, combos fizzle her charge — and win the night market stall. A complete card game in plain HTML/CSS/JS, no assets, no network.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- Night-market backdrop: string lanterns and stall silhouettes, pure CSS/SVG. -->
+  <div class="backdrop" aria-hidden="true">
+    <svg class="skyline" viewBox="0 0 1280 720" preserveAspectRatio="none">
+      <path d="M0 720 L0 560 L90 520 L180 560 L180 720Z" fill="#12081f"/>
+      <path d="M1040 720 L1040 545 L1140 500 L1280 550 L1280 720Z" fill="#12081f"/>
+      <path d="M0 150 Q320 205 640 150 Q960 95 1280 150" stroke="#3b2a12" stroke-width="3" fill="none"/>
+      <path d="M0 70 Q420 130 1280 60" stroke="#3b2a12" stroke-width="3" fill="none"/>
+    </svg>
+    <div class="string-lanterns" id="string-lanterns"></div>
+  </div>
+
+  <header id="top-bar">
+    <div class="game-mark">LANTERN DUEL</div>
+    <div id="turn-badge"></div>
+  </header>
+
+  <section id="rival-zone"></section>
+  <section id="rival-hand"></section>
+  <div id="intent-banner"></div>
+  <aside id="legend-zone"></aside>
+
+  <aside id="chain-zone"></aside>
+  <section id="played-row"></section>
+  <div id="log-line"></div>
+
+  <section id="player-zone"></section>
+  <section id="player-hand"></section>
+  <aside id="side-panel"></aside>
+
+  <div id="title-screen" hidden></div>
+  <div id="end-screen" hidden></div>
+</div>
+
+<script>
+  // Decorative string lanterns across the top of the market.
+  (function () {
+    var host = document.getElementById('string-lanterns');
+    var colors = ['#ffb020', '#fb7185', '#2dd4bf', '#a78bfa'];
+    for (var i = 0; i < 16; i++) {
+      var el = document.createElement('span');
+      el.className = 'string-lantern';
+      var x = 30 + i * 79;
+      var sag = Math.sin((i / 15) * Math.PI) * 34;
+      el.style.left = x + 'px';
+      el.style.top = (58 + sag) + 'px';
+      el.style.background = 'radial-gradient(circle at 50% 38%, #fff7e0, ' + colors[i % 4] + ' 72%)';
+      el.style.animationDelay = (i * 0.23) + 's';
+      host.appendChild(el);
+    }
+  })();
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
